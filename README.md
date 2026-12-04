@@ -89,7 +89,26 @@ The first released workflow component is [`scripts/01_initial_qc.py`](scripts/01
 python scripts/01_initial_qc.py --data-dir data --output-dir results
 ```
 
-This produces the QC summaries, QC overview PDF, and raw and filtered AnnData objects. Subsequent benchmarking and image-analysis scripts will be released after review. Large datasets, checkpoints and generated intermediates are excluded from version control.
+This produces the QC summaries, QC overview PDF, and raw and filtered AnnData objects.
+
+The original Ascend scripts for the preprocessing stage are now available. Run from the repository root after preparing the data with the initial script:
+
+```bash
+# Optional: repeat the original, separate QC filtering stage
+python scripts/02_quality_control.py
+
+# Baseline clustering, descriptive profiles and technical QC
+python scripts/03_clustering.py
+python scripts/04_cluster_markers.py
+python scripts/05_Xenium_advanced_QC.py
+
+# Alternative normalization and scaling workflows
+python scripts/06_preprocessing_benchmark.py
+```
+
+The clustering stages additionally require scikit-learn, umap-learn, pynndescent, python-igraph and leidenalg. Use a compute node with adequate RAM and CPU resources for the full dataset. The scripts use relative paths and store intermediate outputs under `results/`.
+
+The remaining deep learning, spatial-domain and image-analysis scripts will be released in subsequent stages. Large datasets, checkpoints and generated intermediates are excluded from version control.
 
 ## References
 
