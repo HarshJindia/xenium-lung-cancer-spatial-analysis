@@ -1,0 +1,6 @@
+# Lightweight dashboard and its test suite; Python 3.12.
+streamlit==1.40.2
+pandas==2.2.3
+numpy==1.26.4
+# Pin Arrow as newer releases require NumPy 2.x at import time.
+pyarrow==18.1.0

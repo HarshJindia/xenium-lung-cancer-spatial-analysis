@@ -1,13 +1,31 @@
 # Xenium Lung Cancer: Spatial Transcriptomics & Deep Learning
 
-![Status](https://img.shields.io/badge/status-in%20progress-blue)
+![CI](https://github.com/HarshJindia/xenium-lung-cancer-spatial-analysis/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.9%20%7C%203.10-3776AB)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.8-EE4C2C)
 ![Data](https://img.shields.io/badge/data-public-brightgreen)
 
 A reproducible computational biology project examining preprocessing, clustering and nonlinear representation learning on a public human lung adenocarcinoma Xenium dataset. The goal is to evaluate how analytical choices affect spatial transcriptomics results, rather than treating a single UMAP or clustering configuration as ground truth.
 
-**Project status:** core computational analysis complete; reproducibility materials are being released incrementally. Model training and evaluation were performed on an HPC cluster.
+**Project status:** core computational analysis complete; analysis scripts, aggregate results, scientific report and interactive dashboard are available. Model training and evaluation were performed on an HPC cluster.
+
+## Explore the project
+
+- [Scientific report (PDF)](reports/Xenium_Lung_Cancer_ML_Scientific_Report.pdf)
+- [Reproduction guide](docs/reproduce.md)
+- [Selected figures](reports/figures/)
+- [Aggregate benchmark tables](reports/)
+
+### Interactive dashboard
+
+The Streamlit app displays the actual QC, clustering, autoencoder, morphology and image-classification results. It runs from small aggregate tables, without downloading the Xenium archive or training any models.
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Use Python 3.12 for the dashboard. The full scientific pipeline uses separate analysis and GPU environments described in the reproduction guide.
 
 ## Dataset
 
@@ -29,7 +47,8 @@ Source: [10x Genomics public dataset](https://www.10xgenomics.com/datasets/xeniu
 | Provisional broad tissue annotation and reference comparison | Complete |
 | Exploratory spatial tissue domains | Complete |
 | Microscopy integration and image-based ML | Complete |
-| Scientific report and reproducibility package | Report prepared; code release in progress |
+| Scientific report and reproducibility package | Complete |
+| Lightweight interactive dashboard and CI checks | Available |
 
 ## Computational results
 
@@ -62,6 +81,8 @@ The autoencoder achieved a **2.28% reduction in overall reconstruction error** i
 ### Spatial tissue analysis and reference comparison
 
 The 17-cluster solution at resolution 0.3 was selected for its stability (seed ARI 0.842). A donor-balanced normal lung atlas comparison used 4,966 shared genes. All 16 previously labeled clusters agreed with their broad reference compartment, with one unresolved cluster retained. Four exploratory composition-based spatial domains were identified (silhouette 0.470) and visually compared with DAPI morphology.
+
+![DAPI morphology and composition-based tissue domains](reports/figures/dapi_spatial_domains.png)
 
 ### Image-based QC classification
 
@@ -108,7 +129,15 @@ python scripts/06_preprocessing_benchmark.py
 
 The clustering stages additionally require scikit-learn, umap-learn, pynndescent, python-igraph and leidenalg. Use a compute node with adequate RAM and CPU resources for the full dataset. The scripts use relative paths and store intermediate outputs under `results/`.
 
-The remaining deep learning, spatial-domain and image-analysis scripts will be released in subsequent stages. Large datasets, checkpoints and generated intermediates are excluded from version control.
+The deep learning, spatial-domain and image-analysis scripts are also included. See the [reproduction guide](docs/reproduce.md) for their complete run order, environment specifications and input requirements. Large datasets, checkpoints and generated intermediates are excluded from version control.
+
+### Automated checks
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests validate aggregate metrics and exercise the interactive dashboard. GitHub Actions also checks Python and shell script syntax. Full-data training and analysis are not part of this lightweight CI test suite.
 
 ## References
 
