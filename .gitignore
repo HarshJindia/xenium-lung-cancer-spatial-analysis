@@ -4,6 +4,7 @@ results/
 logs/
 env/
 .venv/
+.venv-*/
 .env
 *.h5ad
 *.h5

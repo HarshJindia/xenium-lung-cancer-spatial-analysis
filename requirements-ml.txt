@@ -1,0 +1,8 @@
+# Separate training environment (Python 3.10). On Ascend, the original
+# scripts used the pytorch/2.8.0 module providing CUDA-enabled PyTorch.
+torch==2.8.0
+numpy>=1.26,<3
+pandas>=2.0,<3
+scipy>=1.10,<2
+scikit-learn>=1.3,<2
+joblib>=1.3,<2
