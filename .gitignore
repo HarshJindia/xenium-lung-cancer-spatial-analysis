@@ -1,0 +1,32 @@
+# Public raw data and generated outputs
+data/
+results/
+logs/
+env/
+.venv/
+.env
+*.h5ad
+*.h5
+*.npz
+*.npy
+*.parquet
+*.tif
+*.tiff
+*.zip
+*.tar.gz
+*.pt
+*.pth
+*.joblib
+slurm-*.out
+*_job.txt
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
