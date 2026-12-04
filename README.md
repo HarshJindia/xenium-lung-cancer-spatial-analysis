@@ -63,7 +63,13 @@ The autoencoder achieved a **2.28% reduction in overall reconstruction error** i
 
 Python, Scanpy, AnnData, NumPy, SciPy, pandas, scikit-learn, Matplotlib, PyTorch and SLURM. Model training used an NVIDIA A100 GPU.
 
-The initial data-ingestion and QC script will be the first released workflow component. Large datasets, checkpoints and generated intermediates are excluded from version control.
+The first released workflow component is [`scripts/01_initial_qc.py`](scripts/01_initial_qc.py), consolidated from the data-ingestion and QC steps used in the analysis. With the extracted `cell_feature_matrix.h5` and `cells.csv.gz` in `data/` and a Python environment containing Scanpy, pandas, NumPy, SciPy, h5py and Matplotlib:
+
+```bash
+python scripts/01_initial_qc.py --data-dir data --output-dir results
+```
+
+This produces the QC summaries, QC overview PDF, and raw and filtered AnnData objects. Subsequent benchmarking and image-analysis scripts will be released after review. Large datasets, checkpoints and generated intermediates are excluded from version control.
 
 ## References
 
