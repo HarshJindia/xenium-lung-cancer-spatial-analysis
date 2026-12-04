@@ -11,12 +11,15 @@ A reproducible computational biology project examining preprocessing, clustering
 
 ## Explore the project
 
+- [Open the live Streamlit dashboard](https://xenium-lung-cancer-harshjindia.streamlit.app/)
 - [Scientific report (PDF)](reports/Xenium_Lung_Cancer_ML_Scientific_Report.pdf)
 - [Reproduction guide](docs/reproduce.md)
 - [Selected figures](reports/figures/)
 - [Aggregate benchmark tables](reports/)
 
 ### Interactive dashboard
+
+[Launch the interactive dashboard](https://xenium-lung-cancer-harshjindia.streamlit.app/) directly in your browser, without installing anything.
 
 The Streamlit app displays the actual QC, clustering, autoencoder, morphology and image-classification results. It runs from small aggregate tables, without downloading the Xenium archive or training any models.
 
@@ -48,7 +51,7 @@ Source: [10x Genomics public dataset](https://www.10xgenomics.com/datasets/xeniu
 | Exploratory spatial tissue domains | Complete |
 | Microscopy integration and image-based ML | Complete |
 | Scientific report and reproducibility package | Complete |
-| Lightweight interactive dashboard and CI checks | Available |
+| Lightweight interactive dashboard and CI checks | Deployed; CI passing |
 
 ## Computational results
 
