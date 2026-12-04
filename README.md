@@ -7,7 +7,7 @@
 
 A reproducible computational biology project examining preprocessing, clustering and nonlinear representation learning on a public human lung adenocarcinoma Xenium dataset. The goal is to evaluate how analytical choices affect spatial transcriptomics results, rather than treating a single UMAP or clustering configuration as ground truth.
 
-**Project status:** active development. Analysis has been performed on an HPC cluster; the code and reporting are being released incrementally.
+**Project status:** core computational analysis complete; reproducibility materials are being released incrementally. Model training and evaluation were performed on an HPC cluster.
 
 ## Dataset
 
@@ -28,10 +28,10 @@ Source: [10x Genomics public dataset](https://www.10xgenomics.com/datasets/xeniu
 | PyTorch autoencoder and held-out PCA benchmark | Complete |
 | Provisional broad tissue annotation and reference comparison | Complete |
 | Exploratory spatial tissue domains | Complete |
-| Microscopy integration and image-based ML | In progress |
-| Final reproducibility package and report | In progress |
+| Microscopy integration and image-based ML | Complete |
+| Scientific report and reproducibility package | Report prepared; code release in progress |
 
-## Preliminary computational results
+## Computational results
 
 ### Preprocessing benchmark
 
@@ -59,6 +59,26 @@ A PyTorch autoencoder trained on spatially separated training blocks was compare
 
 The autoencoder achieved a **2.28% reduction in overall reconstruction error** in this experiment. This result does not establish clinical accuracy or generalization to other patients.
 
+### Spatial tissue analysis and reference comparison
+
+The 17-cluster solution at resolution 0.3 was selected for its stability (seed ARI 0.842). A donor-balanced normal lung atlas comparison used 4,966 shared genes. All 16 previously labeled clusters agreed with their broad reference compartment, with one unresolved cluster retained. Four exploratory composition-based spatial domains were identified (silhouette 0.470) and visually compared with DAPI morphology.
+
+### Image-based QC classification
+
+A second deep learning task used 242,991 cell-centered DAPI image patches. The classical gradient-boosting baseline used 12 intensity and texture features; a PyTorch CNN learned from the images directly. Both were evaluated on the same spatially grouped test set of 36,868 patches (2.89% flagged), with thresholds selected using validation only.
+
+| Metric | Gradient boosting | CNN |
+|---|---:|---:|
+| Average precision | 0.0833 | **0.1965** |
+| ROC-AUC | 0.7474 | **0.7987** |
+| Precision | 7.55% | **47.96%** |
+| Recall | **45.35%** | 13.24% |
+| F1 | 0.1294 | **0.2075** |
+
+The CNN achieved 2.36× higher average precision than the classical baseline, while recall remained limited. The target is a union of segmentation-related QC flags, not independently verified segmentation errors.
+
+Download the aggregate [clustering resolution benchmark](reports/resolution_benchmark.csv) and [image QC benchmark](reports/image_qc_metrics.csv).
+
 ## Methods and reproducibility
 
 Python, Scanpy, AnnData, NumPy, SciPy, pandas, scikit-learn, Matplotlib, PyTorch and SLURM. Model training used an NVIDIA A100 GPU.
@@ -79,4 +99,4 @@ This produces the QC summaries, QC overview PDF, and raw and filtered AnnData ob
 
 ## Limitations
 
-This project uses one public human tissue specimen and measured panel genes, not whole-transcriptome data. Results are exploratory; broad annotation agreement and spatial-block reconstruction metrics are not substitutes for independent patient-level validation.
+This project uses one public human tissue specimen and measured panel genes, not whole-transcriptome data. Results are exploratory; broad annotation agreement and spatial-block reconstruction metrics are not substitutes for independent patient-level validation. The image QC target uses algorithmic flags rather than independently verified labels, and the CNN's selected operating point has low recall.
