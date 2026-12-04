@@ -1,0 +1,13 @@
+Metric,Value
+Original_cells,278328
+Retained_cells,257430
+Removed_cells,20898
+Original_genes,5001
+Retained_genes,4996
+Additional_QC_flagged_cells,5512
+Reference_shared_genes,4966
+Reference_donors_per_compartment,3
+Selected_clusters,17
+Unresolved_cells,857
+Domain_assigned_cells,256843
+Cells_outside_image,0
