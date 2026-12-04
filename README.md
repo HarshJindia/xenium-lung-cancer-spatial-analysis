@@ -1,0 +1,76 @@
+# Xenium Lung Cancer: Spatial Transcriptomics & Deep Learning
+
+![Status](https://img.shields.io/badge/status-in%20progress-blue)
+![Python](https://img.shields.io/badge/Python-3.9%20%7C%203.10-3776AB)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.8-EE4C2C)
+![Data](https://img.shields.io/badge/data-public-brightgreen)
+
+A reproducible computational biology project examining preprocessing, clustering and nonlinear representation learning on a public human lung adenocarcinoma Xenium dataset. The goal is to evaluate how analytical choices affect spatial transcriptomics results, rather than treating a single UMAP or clustering configuration as ground truth.
+
+**Project status:** active development. Analysis has been performed on an HPC cluster; the code and reporting are being released incrementally.
+
+## Dataset
+
+- Platform: 10x Genomics Xenium Prime 5K, human lung adenocarcinoma (FFPE)
+- Original dataset: **278,328 cells × 5,001 measured genes**
+- After initial QC: **257,430 cells** (92.49% retained)
+- Features retained after minimum-detection filtering: 4,996
+
+Source: [10x Genomics public dataset](https://www.10xgenomics.com/datasets/xenium-human-lung-cancer-post-xenium-technote) (Experiment 2, CC BY 4.0). This is a single tissue specimen, not a patient cohort.
+
+## Progress
+
+| Stage | Status |
+|---|---|
+| Data ingestion, spatial coordinates and technical QC | Complete |
+| Normalization and clustering sensitivity analysis | Complete |
+| Native 10x clustering comparison | Complete |
+| PyTorch autoencoder and held-out PCA benchmark | Complete |
+| Provisional broad tissue annotation and reference comparison | Complete |
+| Exploratory spatial tissue domains | Complete |
+| Microscopy integration and image-based ML | In progress |
+| Final reproducibility package and report | In progress |
+
+## Preliminary computational results
+
+### Preprocessing benchmark
+
+Five clustering workflows were compared with the native Xenium graph-based clustering using adjusted Rand index (ARI) and normalized mutual information (NMI).
+
+| Workflow | Clusters | ARI vs. 10x | NMI vs. 10x |
+|---|---:|---:|---:|
+| Standard Scanpy baseline | 15 | 0.483 | 0.679 |
+| Alternative library-size normalization | 15 | 0.456 | 0.666 |
+| Alternative normalization with scaling | 26 | 0.521 | 0.709 |
+| PCA embedding | 13 | 0.402 | 0.649 |
+| Autoencoder embedding | 16 | 0.452 | 0.664 |
+
+The vendor's 32-cluster solution is a comparison baseline, not independently established biological ground truth. The project also evaluated 20 combinations of method and clustering resolution, with two Leiden seeds per configuration.
+
+### Deep learning benchmark
+
+A PyTorch autoencoder trained on spatially separated training blocks was compared against PCA using the same 30-dimensional latent space and 39,072 held-out cells.
+
+| Held-out reconstruction metric | PCA | Autoencoder |
+|---|---:|---:|
+| Overall MSE | 0.464477 | 0.453875 |
+| Nonzero-entry MSE | 6.232730 | 6.072648 |
+| Zero-entry MSE | 0.085547 | 0.084765 |
+
+The autoencoder achieved a **2.28% reduction in overall reconstruction error** in this experiment. This result does not establish clinical accuracy or generalization to other patients.
+
+## Methods and reproducibility
+
+Python, Scanpy, AnnData, NumPy, SciPy, pandas, scikit-learn, Matplotlib, PyTorch and SLURM. Model training used an NVIDIA A100 GPU.
+
+The initial data-ingestion and QC script will be the first released workflow component. Large datasets, checkpoints and generated intermediates are excluded from version control.
+
+## References
+
+- 10x Genomics. *Post-Xenium Technical Note: Xenium v1 and Xenium Prime 5K for FFPE Human Lung Cancer* (2024). [Dataset](https://www.10xgenomics.com/datasets/xenium-human-lung-cancer-post-xenium-technote).
+- *Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows*. Nature Methods (2025). [DOI](https://doi.org/10.1038/s41592-025-02617-2).
+- Travaglini et al. *A molecular cell atlas of the human lung from single cell RNA sequencing*. Nature (2020). [DOI](https://doi.org/10.1038/s41586-020-2922-4).
+
+## Limitations
+
+This project uses one public human tissue specimen and measured panel genes, not whole-transcriptome data. Results are exploratory; broad annotation agreement and spatial-block reconstruction metrics are not substitutes for independent patient-level validation.
