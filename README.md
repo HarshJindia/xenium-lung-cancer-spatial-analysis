@@ -115,7 +115,7 @@ python scripts/01_initial_qc.py --data-dir data --output-dir results
 
 This produces the QC summaries, QC overview PDF, and raw and filtered AnnData objects.
 
-The original Ascend scripts for the preprocessing stage are now available. Run from the repository root after preparing the data with the initial script:
+The original HPC scripts for the preprocessing stage are now available. Run from the repository root after preparing the data with the initial script:
 
 ```bash
 # Optional: repeat the original, separate QC filtering stage

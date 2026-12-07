@@ -1,6 +1,6 @@
 # Reproducing the analysis
 
-The scripts are the original analysis stages executed on Ascend, except for `01_initial_qc.py`, which consolidates the original import and QC steps. They use relative paths; run them from the repository root. The gap at step 07 reflects the historical numbering, not a missing dependency.
+The scripts are the original analysis stages executed on an HPC cluster, except for `01_initial_qc.py`, which consolidates the original import and QC steps. They use relative paths; run them from the repository root. The gap at step 07 reflects the historical numbering, not a missing dependency.
 
 ## Data preparation
 
@@ -21,7 +21,7 @@ Raw data, expression matrices, model weights and image patches are deliberately 
 
 The original scientific run used two separate Python environments, Python 3.9.21 for Scanpy and Python 3.10.20 with PyTorch 2.8.0/CUDA 12.8 for GPU training. The provided dependency files specify compatible environments, not a complete historical package lock. Use a compute node rather than a shared login node for major stages. The original runs used up to 64 GB of requested CPU memory and one NVIDIA A100 GPU for training.
 
-Example setup outside Ascend (with an appropriate CUDA-capable machine for training):
+Example setup outside an HPC cluster (with an appropriate CUDA-capable machine for training):
 
 ```bash
 python3.9 -m venv .venv-analysis
@@ -30,7 +30,7 @@ python3.10 -m venv .venv-ml
 .venv-ml/bin/python -m pip install -r requirements-ml.txt
 ```
 
-On Ascend, the original shell wrappers use the `pytorch/2.8.0` module. Set `XENIUM_BASE_PYTHON` to the analysis Python executable before using `09_deep_learning.sh`. Request an authorized compute allocation and a GPU when appropriate; account names and institution-specific job submission settings are not bundled.
+On the HPC cluster, the original shell wrappers use the `pytorch/2.8.0` module. Set `XENIUM_BASE_PYTHON` to the analysis Python executable before using `09_deep_learning.sh`. Request an authorized compute allocation and a GPU when appropriate; account names and institution-specific job submission settings are not bundled.
 
 ## Execution order
 
@@ -55,7 +55,7 @@ Step 01 produces both raw and initially filtered spatial AnnData objects. Step 0
 python scripts/09_train_autoencoder.py
 ```
 
-`08_ml_gpu_check.sh` is an optional Ascend-specific environment check. The original `09_deep_learning.sh` performs data preparation and training in the respective environments; do not additionally run both stages if using that wrapper.
+`08_ml_gpu_check.sh` is an optional cluster-specific environment check. The original `09_deep_learning.sh` performs data preparation and training in the respective environments; do not additionally run both stages if using that wrapper.
 
 ### Benchmark and tissue analysis (analysis environment)
 
@@ -79,7 +79,7 @@ Step 14 contains the provisional annotations used for this specific dataset; do 
 python scripts/19_train_image_models.py
 ```
 
-The equivalent Ascend wrapper is `19_train_image_models.sh`.
+The equivalent HPC wrapper is `19_train_image_models.sh`.
 
 ### Image-model figures (analysis environment)
 

@@ -1,4 +1,4 @@
-# Separate training environment (Python 3.10). On Ascend, the original
+# Separate training environment (Python 3.10). On the HPC cluster, the original
 # scripts used the pytorch/2.8.0 module providing CUDA-enabled PyTorch.
 torch==2.8.0
 numpy>=1.26,<3
