@@ -5,9 +5,9 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.8-EE4C2C)
 ![Data](https://img.shields.io/badge/data-public-brightgreen)
 
-A reproducible computational biology project examining preprocessing, clustering and nonlinear representation learning on a public human lung adenocarcinoma Xenium dataset. The goal is to evaluate how analytical choices affect spatial transcriptomics results, rather than treating a single UMAP or clustering configuration as ground truth.
+I used a public Xenium lung adenocarcinoma dataset to compare different ways of preprocessing and clustering spatial transcriptomics data. I also wanted to test whether deep learning could improve expression reconstruction and image based QC.
 
-**Project status:** core computational analysis complete; analysis scripts, aggregate results, scientific report and interactive dashboard are available. Model training and evaluation were performed on an HPC cluster.
+The analysis is complete. The scripts, report, results and dashboard are included here. Model training and evaluation ran on an HPC cluster.
 
 ## Explore the project
 
@@ -67,7 +67,7 @@ Five clustering workflows were compared with the native Xenium graph-based clust
 | PCA embedding | 13 | 0.402 | 0.649 |
 | Autoencoder embedding | 16 | 0.452 | 0.664 |
 
-The vendor's 32-cluster solution is a comparison baseline, not independently established biological ground truth. The project also evaluated 20 combinations of method and clustering resolution, with two Leiden seeds per configuration.
+I used the original 32 cluster solution from 10x as a reference for comparison. It is not a confirmed set of biological labels. In total, I tested 20 combinations of method and resolution using two Leiden seeds each.
 
 ### Deep learning benchmark
 
@@ -79,7 +79,7 @@ A PyTorch autoencoder trained on spatially separated training blocks was compare
 | Nonzero-entry MSE | 6.232730 | 6.072648 |
 | Zero-entry MSE | 0.085547 | 0.084765 |
 
-The autoencoder achieved a **2.28% reduction in overall reconstruction error** in this experiment. This result does not establish clinical accuracy or generalization to other patients.
+The autoencoder reduced reconstruction error by **2.28%** compared with PCA. This is a result on the tissue section used here. It would need to be checked in other specimens.
 
 ### Spatial tissue analysis and reference comparison
 
@@ -99,7 +99,7 @@ A second deep learning task used 242,991 cell-centered DAPI image patches. The c
 | Recall | **45.35%** | 13.24% |
 | F1 | 0.1294 | **0.2075** |
 
-The CNN achieved 2.36× higher average precision than the classical baseline, while recall remained limited. The target is a union of segmentation-related QC flags, not independently verified segmentation errors.
+The CNN improved average precision by a factor of 2.36, although recall was still low. I used flags from the segmentation QC step as the labels, so the task is predicting those flags rather than detecting confirmed segmentation errors.
 
 Download the aggregate [clustering resolution benchmark](reports/resolution_benchmark.csv) and [image QC benchmark](reports/image_qc_metrics.csv).
 
@@ -148,6 +148,6 @@ The tests validate aggregate metrics and exercise the interactive dashboard. Git
 - *Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows*. Nature Methods (2025). [DOI](https://doi.org/10.1038/s41592-025-02617-2).
 - Travaglini et al. *A molecular cell atlas of the human lung from single cell RNA sequencing*. Nature (2020). [DOI](https://doi.org/10.1038/s41586-020-2922-4).
 
-## Limitations
+## Notes on the results
 
-This project uses one public human tissue specimen and measured panel genes, not whole-transcriptome data. Results are exploratory; broad annotation agreement and spatial-block reconstruction metrics are not substitutes for independent patient-level validation. The image QC target uses algorithmic flags rather than independently verified labels, and the CNN's selected operating point has low recall.
+This analysis uses one tissue section and a targeted gene panel. The annotation checks and spatial test split help assess the results within that specimen. Independent patient data would be needed to assess generalization. The image model predicts QC flags and misses many flagged cells at the selected threshold.
